@@ -447,11 +447,16 @@ addEventHandler("zeditor:load", function(projectName, payload)
 end)
 
 addEvent("zeditor:saveResult", true)
-addEventHandler("zeditor:saveResult", function(projectName, success)
+addEventHandler("zeditor:saveResult", function(projectName, entryName, success)
+	local displayName = projectName or "default"
 	if success then
-		statusText = string.format("Saved project '%s'", projectName or "default")
+		if entryName and entryName ~= "" then
+			statusText = string.format("Saved '%s' (%s)", displayName, entryName)
+		else
+			statusText = string.format("Saved project '%s'", displayName)
+		end
 	else
-		statusText = string.format("Save failed for '%s'", projectName or "default")
+		statusText = string.format("Save failed for '%s'", displayName)
 	end
 	updateHud()
 end)
